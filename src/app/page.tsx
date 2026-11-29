@@ -6,6 +6,7 @@ import { MissionClock } from "@/components/mission-clock";
 import { StatCounter } from "@/components/stat-counter";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { PartnerLogo } from "@/components/partner-logo";
+import { LogoTile } from "@/components/logo-tile";
 import { Marquee } from "@/components/marquee";
 import { ServiceIcon } from "@/components/service-icon";
 import { DomainIcon } from "@/components/domain-icon";
@@ -28,6 +29,9 @@ import {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Home() {
+  // Same rule as /projects: a domain is shown once something live sits in it.
+  const liveDomains = domains.filter((d) => projectsIn(d.slug).length > 0);
+
   return (
     <div className="mx-auto max-w-7xl px-3 pt-3 pb-16 sm:px-5 sm:pt-5">
       <Bento>
@@ -256,7 +260,7 @@ export default function Home() {
             ),
             tr: (
               <>
-                {pad(projects.length)} entries / {pad(domains.length)} domains
+                {pad(projects.length)} entries / {pad(liveDomains.length)} domains
               </>
             ),
           }}
@@ -280,7 +284,7 @@ export default function Home() {
           </div>
         </Cell>
 
-        {domains.map((domain, i) => {
+        {liveDomains.map((domain, i) => {
           const photo = imagery.domains[domain.slug];
           const list = projectsIn(domain.slug);
           return (
@@ -292,7 +296,7 @@ export default function Home() {
               variant={photo ? "photo" : "grid"}
               className={`min-h-[290px] sm:col-span-6 ${
                 // A leftover panel on the last row runs the full width.
-                i === domains.length - 1 && domains.length % 4 === 1
+                i === liveDomains.length - 1 && liveDomains.length % 4 === 1
                   ? "lg:col-span-12"
                   : "lg:col-span-3"
               }`}
@@ -504,7 +508,8 @@ export default function Home() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Technology partnerships that bring connectivity, building
-              systems, and IoT services and training to what we build.
+              systems, machine vision, and IoT services and training to what
+              we build.
             </p>
           </div>
         </Cell>
@@ -515,14 +520,28 @@ export default function Home() {
             href={a.url}
             delay={i * 90}
             variant="grid"
-            className={`min-h-[300px] lg:col-span-4 ${
+            className={`min-h-[300px] ${
+              // Four alliances fit one row on large screens, three per row otherwise.
+              alliances.length % 4 === 0 ? "lg:col-span-3" : "lg:col-span-4"
+            } ${
               alliances.length % 2 === 1 && i === alliances.length - 1
                 ? "sm:col-span-12"
                 : "sm:col-span-6"
             }`}
             hud={{ tl: <>{a.relationship}</>, tr: <>{a.location}</> }}
           >
-            <p className="lockup mt-8 text-3xl">{a.name}</p>
+            {a.logo && (
+              <LogoTile
+                src={a.logo}
+                alt={`${a.name} logo`}
+                height={44}
+                ground={a.logoGround}
+                className="mt-7 self-start"
+              />
+            )}
+            <p className={`lockup text-3xl ${a.logo ? "mt-4" : "mt-8"}`}>
+              {a.name}
+            </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {a.summary}
             </p>
@@ -569,7 +588,11 @@ export default function Home() {
             key={partner.slug}
             delay={i * 70}
             hover
-            className="min-h-[250px] sm:col-span-6 lg:col-span-3"
+            className={`min-h-[250px] ${
+              partners.length % 2 === 1 && i === partners.length - 1
+                ? "sm:col-span-12"
+                : "sm:col-span-6"
+            } ${partners.length === 3 ? "lg:col-span-4" : "lg:col-span-3"}`}
             hud={{
               tl: <>P-{pad(i + 1)}</>,
               tr: <>{partner.location ?? "Kenya"}</>,

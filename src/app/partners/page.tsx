@@ -4,13 +4,14 @@ import { PageHeader } from "@/components/page-header";
 import { Bento, Cell, Blueprint } from "@/components/bento";
 import { ChromeCta } from "@/components/drops-client";
 import { PartnerLogo } from "@/components/partner-logo";
+import { LogoTile } from "@/components/logo-tile";
 import { ProductGlyph } from "@/components/product-glyph";
 import { partners, alliances, products, imagery } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Partners",
   description:
-    "PhineTech partners with Tari Africa, GVRC, Intelli-Wealth Limited and TrubAI, and works with Telcore and Octagram through Tari Africa and with VinTech on the networks, building systems and IoT services and training a smart city needs.",
+    "PhineTech partners with Tari Africa, GVRC and Intelli-Wealth Limited, and works with Telcore, Octagram and Osmoview through Tari Africa and with VinTech on the networks, building systems, machine vision and IoT services and training a smart city needs.",
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -38,7 +39,7 @@ export default function PartnersPage() {
       <PageHeader
         eyebrow="Partners"
         title="Organisations we build alongside"
-        lead="A partnership is different from a project. It means being the engineering team an organisation does not have to hire — through delivery, and through the years of maintenance that follow. Our work runs from Nairobi to New York."
+        lead="A partnership is different from a project. It means being the engineering team an organisation does not have to hire — through delivery, and through the years of maintenance that follow."
       />
 
       <div className="mx-auto max-w-7xl px-3 pt-3 pb-16 sm:px-5 lg:pt-3.5">
@@ -49,7 +50,13 @@ export default function PartnersPage() {
               key={partner.slug}
               delay={(i % 2) * 90}
               hover
-              className="min-h-[320px] sm:col-span-6"
+              className={`min-h-[320px] ${
+                // Three partners share one row on large screens; on two-column
+                // screens an odd last card runs the full width.
+                partners.length % 2 === 1 && i === partners.length - 1
+                  ? "sm:col-span-12"
+                  : "sm:col-span-6"
+              } ${partners.length === 3 ? "lg:col-span-4" : ""}`}
               hud={{
                 tl: <>{partner.relationship}</>,
                 tr: <>{partner.location ?? "Kenya"}</>,
@@ -99,10 +106,11 @@ export default function PartnersPage() {
               <p className="mt-4 leading-relaxed text-pretty text-muted-foreground">
                 Software is one layer. A smart city also needs its own secure
                 connectivity, buildings that can be monitored and controlled,
-                and connected devices in the field with people trained to run
-                them. For the network and the buildings we work through Tari
-                Africa with Telcore and Octagram; for IoT services and training
-                we partner with VinTech. We build the applications and
+                cameras that understand what they see, and connected devices in
+                the field with people trained to run them. For the network, the
+                buildings and machine vision we work through Tari Africa with
+                Telcore, Octagram and Osmoview; for IoT services and training we
+                partner with VinTech. We build the applications and
                 integrations on top.
               </p>
             </div>
@@ -121,7 +129,20 @@ export default function PartnersPage() {
               }
               hud={{ tl: <>{a.relationship}</>, tr: <>{a.location}</> }}
             >
-              <p className="lockup mt-8 text-4xl sm:text-5xl">{a.name}</p>
+              {a.logo && (
+                <LogoTile
+                  src={a.logo}
+                  alt={`${a.name} logo`}
+                  height={64}
+                  ground={a.logoGround}
+                  className="mt-8 self-start"
+                />
+              )}
+              <p
+                className={`lockup text-4xl sm:text-5xl ${a.logo ? "mt-5" : "mt-8"}`}
+              >
+                {a.name}
+              </p>
               <p className="mt-5 leading-relaxed text-pretty text-muted-foreground">
                 {a.body}
               </p>

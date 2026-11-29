@@ -475,8 +475,8 @@ export const frontiers: Frontier[] = [
     title: "Research",
     aim: "African institutions producing their own data and their own findings, instead of importing conclusions drawn somewhere else.",
     today:
-      "Behavioural mobility data for city planners, and clean operational data from the ledgers, meters and classrooms our systems already run.",
-    projects: ["trubai", "tari-electra", "intellicash-sacco"],
+      "Clean operational data from the ledgers, meters and classrooms our systems already run.",
+    projects: ["tari-electra", "intellicash-sacco"],
   },
   {
     slug: "space",
@@ -585,7 +585,7 @@ export type Project = {
 };
 
 /**
- * Everything PhineTech has built, co-built or consults on.
+ * Everything PhineTech has built or co-built.
  *
  * REVIEW BEFORE PUBLISHING: several of these are owned by partner companies
  * and were engineered by PhineTech. The `role` line states that relationship
@@ -715,18 +715,6 @@ export const projects: Project[] = [
     hrefLabel: "hodi-admin.co.ke",
   },
   {
-    slug: "trubai",
-    name: "TrubAI",
-    domain: "mobility-planning",
-    role: "PhineTech consults on the technology",
-    status: "Live",
-    summary:
-      "AI-enabled urban planning and transport data platform that explains why movement patterns occur, implemented with the New York City government.",
-    platforms: ["Web"],
-    monogram: "TR",
-    logo: "/logos/trubai.png",
-  },
-  {
     slug: "goons",
     name: "Goons",
     domain: "community-culture",
@@ -843,17 +831,6 @@ export const partners: Partner[] = [
     relationship: "Development partner",
     body: "PhineTech acts as development partner, delivering and supporting software under a continuing engagement.",
   },
-  {
-    slug: "trubai",
-    name: "TrubAI",
-    logo: "/logos/trubai.png",
-    // Not "TA" — that is Tari Africa's monogram and the two would be
-    // indistinguishable in the partner list.
-    monogram: "TR",
-    relationship: "Technology consulting partner",
-    location: "New York City, USA",
-    body: "TrubAI is a behavioural, AI-enabled urban planning and transportation data platform. It analyses both qualitative and quantitative data to identify not just what movement patterns occur in a city but why — giving planners what they need to address congestion systemically, rather than symptom by symptom. The technology has been implemented in partnership with the New York City government. PhineTech consults on the engagement.",
-  },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -861,22 +838,32 @@ export const partners: Partner[] = [
 /* -------------------------------------------------------------------------- */
 
 /**
- * Technology partnerships. Telcore and Octagram are held under Tari Africa;
- * VinTech partners with PhineTech directly.
+ * Technology partnerships. Telcore, Octagram and Osmoview are held under Tari
+ * Africa; VinTech partners with PhineTech directly.
  *
  * These are partners for infrastructure a smart city needs and that we do not
- * build ourselves: the network, the building systems, and the IoT devices and
- * skills in the field. PhineTech's part is the software and integration on top.
+ * build ourselves: the network, the building systems, machine vision, and the
+ * IoT devices and skills in the field. PhineTech's part is the software and
+ * integration on top.
  *
  * REVIEW BEFORE PUBLISHING: confirm with Tari Africa and each company that the
  * partnership is agreed and may be named publicly, and that the wording of
- * `relationship` is right. No third-party logos are used here on purpose.
+ * `relationship` is right.
+ *
+ * Logos (owner's request, 2026-11-29): Telcore and Osmoview show their official
+ * marks, unaltered, from their own websites (Telcore_logo_svg.svg on
+ * tel-core.com; logoEN_Black.svg, the English logo on osmoview.com/en), fitted
+ * to the shared 780x300 logo canvas. Octagram has no logo here.
  * VinTech: no website, logo or agreed wording supplied yet (2026-11-15), so
  * the entry has no link and stays general.
  */
 export type Alliance = {
   slug: string;
   name: string;
+  /** Official logo under /public/logos, on the shared 780x300 canvas. */
+  logo?: string;
+  /** See Partner.logoGround. */
+  logoGround?: "light" | "dark";
   relationship: string;
   location: string;
   /** One or two sentences, for cards. */
@@ -895,6 +882,7 @@ export const alliances: Alliance[] = [
   {
     slug: "telcore",
     name: "Telcore",
+    logo: "/logos/telcore.svg",
     relationship: "Technology partner",
     location: "Via Tari Africa",
     summary:
@@ -931,6 +919,27 @@ export const alliances: Alliance[] = [
     ],
     url: "https://octagram.eu/catalog/",
     urlLabel: "octagram.eu",
+  },
+  {
+    slug: "osmoview",
+    name: "Osmoview",
+    logo: "/logos/osmoview.svg",
+    relationship: "Technology partner",
+    location: "Via Tari Africa",
+    summary:
+      "Video analytics and AI: a platform of more than 500 ready-made modules that analyse video, images, sound, text and sensor data together.",
+    body: "Osmoview builds OSMOCV, a platform for video analytics and multimodal AI. More than 500 ready-made modules analyse video streams, images, sound, text and sensor readings together, and new modules and AI agents can be built on it for a particular site. Its projects include video analytics for car plants, automated thermal checks of rolling stock, and a single digital system for welding, assembly and the warehouse of a manufacturing plant.",
+    role: "Through Tari Africa, we bring this machine vision to industrial, utility and city projects, and build the modules, integrations and dashboards that act on what the cameras see.",
+    capabilities: [
+      "Video analytics",
+      "Machine vision",
+      "500+ ready-made modules",
+      "Sound, text and sensor data",
+      "AI agents",
+      "Quality control",
+    ],
+    url: "https://osmoview.com",
+    urlLabel: "osmoview.com",
   },
   {
     slug: "vintech",
@@ -1010,7 +1019,6 @@ export const imagery = {
     classcompass: photo("products/classcompass.jpg", "A teacher instructing students in a classroom"),
     "vr-labs-africa": photo("products/vr-labs-africa.jpg", "A boy wearing a virtual-reality headset"),
     hodi: photo("products/hodi.jpg", "A person using a smartphone in low light"),
-    trubai: photo("products/trubai.jpg", "Traffic on a city avenue seen from above"),
     goons: photo("products/goons.jpg", "A hand of playing cards during a game"),
     "tari-studio": photo("products/tari-studio.jpg", "A camera on a tripod in a studio"),
     "phinetech-cloud": photo("products/phinetech-cloud.jpg", "Server racks in a data centre"),

@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Every system PhineTech has built, co-built or consults on, arranged by the part of a smart city or smart community it serves: finance, commerce, utilities, education, safety, mobility, culture and digital infrastructure.",
+    "Every system PhineTech has built or co-built, arranged by the part of a smart city or smart community it serves: finance, commerce, utilities, education, safety, culture and digital infrastructure.",
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -98,7 +98,7 @@ export default function ProjectsPage() {
       <PageHeader
         eyebrow="Projects"
         title="The working parts of a smart city, one system at a time"
-        lead={`${projects.length} projects across ${active.length} domains. Some are our own products, some we engineered for partners, and one we consult on. Each card says which.`}
+        lead={`${projects.length} projects across ${active.length} domains. Some are our own products and some we engineered for partners. Each card says which.`}
       >
         <nav aria-label="Domains" className="flex flex-wrap gap-2">
           {active.map((d) => (
