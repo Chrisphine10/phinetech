@@ -1,4 +1,5 @@
 import { stemPhotos } from "@/lib/stem";
+import { stemUrl } from "@/lib/urls";
 
 /**
  * Single source of truth for site content.
@@ -1174,7 +1175,7 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/products", label: "Products" },
-  { href: "/stem", label: "STEM" },
+  { href: stemUrl, label: "STEM" },
   { href: "/shop", label: "Shop" },
   { href: "/partners", label: "Partners" },
   { href: "/about", label: "About" },

@@ -1,4 +1,5 @@
-import { stemItems } from "@/lib/stem";
+import { isStem, stemItems } from "@/lib/stem";
+import { stemUrl } from "@/lib/urls";
 
 /**
  * Shop catalogue.
@@ -321,11 +322,16 @@ export const shopItems: ShopItem[] = [
   },
 ];
 
-/** Everything that can go in the cart: the shop plus the STEM range on /stem. */
+/** Everything that can go in the cart: the shop plus the STEM range on its own host. */
 export const allItems: ShopItem[] = [...shopItems, ...stemItems];
 
 export function getShopItem(slug: string): ShopItem | undefined {
   return allItems.find((i) => i.slug === slug);
+}
+
+/** Where an item lives. STEM items sit on their own host. */
+export function itemHref(slug: string) {
+  return isStem(slug) ? `${stemUrl}/${slug}` : `/shop/${slug}`;
 }
 
 /** Formats a price, or the quote fallback when none is set. */

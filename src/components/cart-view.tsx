@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ShopIcon } from "@/components/shop-icon";
-import { getShopItem, formatPrice } from "@/lib/shop";
+import { getShopItem, formatPrice, itemHref } from "@/lib/shop";
 import { site } from "@/lib/site";
 import {
   useShop,
@@ -21,7 +21,13 @@ import {
  * structured enquiry — the same approach as the contact form, and the same
  * upgrade path (post to a route handler) if ordering is ever automated.
  */
-export function CartView() {
+export function CartView({
+  home = "/shop",
+  homeLabel = "Browse the shop",
+}: {
+  home?: string;
+  homeLabel?: string;
+}) {
   const { cart } = useShop();
   const [sent, setSent] = useState(false);
 
@@ -71,10 +77,10 @@ export function CartView() {
           quote. Nothing is charged at any point here.
         </p>
         <Link
-          href="/shop"
+          href={home}
           className="mt-7 inline-block rounded-[3px] bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
         >
-          Browse the shop
+          {homeLabel}
         </Link>
       </div>
     );
@@ -99,7 +105,7 @@ export function CartView() {
 
               <div className="flex-1">
                 <h2 className="font-semibold tracking-tight">
-                  <Link href={`/shop/${item.slug}`} className="rounded-[3px]">
+                  <Link href={itemHref(item.slug)} className="rounded-[3px]">
                     {item.name}
                   </Link>
                 </h2>
@@ -162,7 +168,7 @@ export function CartView() {
 
         <div className="mt-5 flex justify-between">
           <Link
-            href="/shop"
+            href={home}
             className="rounded-[3px] text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             ← Continue browsing

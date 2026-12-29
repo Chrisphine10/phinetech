@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ShopIcon } from "@/components/shop-icon";
 import { ShopActions } from "@/components/shop-actions";
 import { ProductShot } from "@/components/product-shot";
-import { formatPrice, type ShopItem } from "@/lib/shop";
+import { formatPrice, itemHref, type ShopItem } from "@/lib/shop";
 import { imagery } from "@/lib/site";
 
 /**
@@ -25,7 +25,7 @@ export function ShopCard({
     >
       {photo && (
         <Link
-          href={`/shop/${item.slug}`}
+          href={itemHref(item.slug)}
           aria-hidden
           tabIndex={-1}
           className="block"
@@ -45,7 +45,7 @@ export function ShopCard({
           </span>
           <h3 className="text-lg leading-snug font-semibold tracking-tight">
             <Link
-              href={`/shop/${item.slug}`}
+              href={itemHref(item.slug)}
               className="rounded-[3px] hover:underline"
             >
               {item.name}

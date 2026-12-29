@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { BrandMark } from "@/components/brand-mark";
 import { Bento, Cell, Barcode, Route } from "@/components/bento";
 import { LocalTime } from "@/components/mission-clock";
@@ -38,9 +38,9 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-2.5">
             {products.map((p) => (
               <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className={link}>
+                <SiteLink href={`/products/${p.slug}`} className={link}>
                   {p.name}
-                </Link>
+                </SiteLink>
               </li>
             ))}
           </ul>
@@ -53,9 +53,9 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-2.5">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={link}>
+                <SiteLink href={item.href} className={link}>
                   {item.label}
-                </Link>
+                </SiteLink>
               </li>
             ))}
           </ul>

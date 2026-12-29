@@ -6,10 +6,23 @@ import { useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ShopBadge } from "@/components/shop-badge";
-import { nav } from "@/lib/site";
+import { useOnStem } from "@/components/site-link";
+import { nav as mainNav } from "@/lib/site";
+import { mainUrl } from "@/lib/urls";
+
+const stemNav = [
+  { href: "/#kits", label: "Kits and robots" },
+  { href: "/#space", label: "Space" },
+  { href: "/#climate", label: "Climate and wealth" },
+  { href: "/#water-drones", label: "Water drones" },
+  { href: "/#parts", label: "Sensors and parts" },
+  { href: mainUrl, label: "Main site" },
+];
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const onStem = useOnStem();
+  const nav = onStem ? stemNav : mainNav;
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
@@ -20,11 +33,12 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
         <Link
           href="/"
-          aria-label="PhineTech — home"
-          className="shrink-0 rounded-[3px] text-foreground"
+          aria-label={onStem ? "PhineTech STEM — home" : "PhineTech — home"}
+          className="flex shrink-0 items-center gap-2.5 rounded-[3px] text-foreground"
           onClick={() => setOpen(false)}
         >
           <BrandMark height={30} />
+          {onStem && <span className="hud-chip">STEM</span>}
         </Link>
 
         {/* desktop nav */}
@@ -46,11 +60,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <ShopBadge />
+          <ShopBadge base={onStem ? "" : "/shop"} />
           <ThemeToggle />
 
           <Link
-            href="/contact"
+            href={onStem ? `${mainUrl}/contact` : "/contact"}
             className="hidden rounded-[3px] bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover sm:inline-block"
           >
             Talk to us

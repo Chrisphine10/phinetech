@@ -12,7 +12,13 @@ import { useShop, moveToCart, removeFromWishlist } from "@/lib/store";
  * catalogue, and adds the two actions that only make sense here: move the item
  * into the cart, or drop it.
  */
-export function WishlistView() {
+export function WishlistView({
+  home = "/shop",
+  homeLabel = "Browse the shop",
+}: {
+  home?: string;
+  homeLabel?: string;
+}) {
   const { wishlist } = useShop();
 
   const items = wishlist
@@ -30,10 +36,10 @@ export function WishlistView() {
           items stay in this browser.
         </p>
         <Link
-          href="/shop"
+          href={home}
           className="mt-7 inline-block rounded-[3px] bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
         >
-          Browse the shop
+          {homeLabel}
         </Link>
       </div>
     );
@@ -74,7 +80,7 @@ export function WishlistView() {
 
       <div className="mt-10 border-t border-line pt-6">
         <Link
-          href="/shop"
+          href={home}
           className="rounded-[3px] text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           ← Continue browsing

@@ -8,6 +8,7 @@ import { ShopActions } from "@/components/shop-actions";
 import { ShopCard } from "@/components/shop-card";
 import { getShopItem } from "@/lib/shop";
 import { imagery } from "@/lib/site";
+import { mainUrl } from "@/lib/urls";
 import {
   colonyNeeds,
   partGroups,
@@ -23,7 +24,8 @@ const description =
 export const metadata: Metadata = {
   title: "STEM kits",
   description,
-  openGraph: { title: "STEM kits · PhineTech", description },
+  alternates: { canonical: "/" },
+  openGraph: { title: "STEM kits · PhineTech", description, url: "/" },
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -102,7 +104,7 @@ export default function StemPage() {
                   will contact you when they are ready.
                 </p>
                 <p className="mt-4 text-sm">
-                  <Link href="/contact" className={textLink}>
+                  <Link href={`${mainUrl}/contact`} className={textLink}>
                     Register your interest
                   </Link>
                 </p>
@@ -155,7 +157,7 @@ export default function StemPage() {
                       </p>
                     </div>
                     <Link
-                      href={`/shop/${n.slug}`}
+                      href={`/${n.slug}`}
                       className={`${textLink} max-w-[45%] text-right text-sm`}
                     >
                       {getShopItem(n.slug)?.name}
@@ -185,7 +187,7 @@ export default function StemPage() {
                   <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                     {t.items.map((slug) => (
                       <li key={slug}>
-                        <Link href={`/shop/${slug}`} className={textLink}>
+                        <Link href={`/${slug}`} className={textLink}>
                           {getShopItem(slug)?.name}
                         </Link>
                       </li>
@@ -240,7 +242,7 @@ export default function StemPage() {
                         <div className="min-w-0 flex-1">
                           <h4 className="text-sm font-semibold">
                             <Link
-                              href={`/shop/${p.slug}`}
+                              href={`/${p.slug}`}
                               className="rounded-[3px] hover:underline"
                             >
                               {p.name}
@@ -274,7 +276,7 @@ export default function StemPage() {
                 is charged on this site.
               </p>
               <p className="mt-5">
-                <Link href="/shop/cart" className={textLink}>
+                <Link href="/cart" className={textLink}>
                   View your cart
                 </Link>
               </p>
@@ -291,7 +293,7 @@ export default function StemPage() {
                 and class size.
               </p>
               <p className="mt-5">
-                <Link href="/contact" className={textLink}>
+                <Link href={`${mainUrl}/contact`} className={textLink}>
                   Ask about training
                 </Link>
               </p>

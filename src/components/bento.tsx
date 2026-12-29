@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { stemUrl } from "@/lib/urls";
 
 /**
  * Bento system.
@@ -124,7 +125,7 @@ export function Cell({
 
   if (href) {
     // The link is the cell, so the whole panel is the target.
-    const external = href.startsWith("http");
+    const external = href.startsWith("http") && !href.startsWith(stemUrl);
     return (
       <Tag id={id} className="contents" {...rest}>
         {external ? (

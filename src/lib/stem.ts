@@ -1,7 +1,8 @@
 import type { ShopItem } from "@/lib/shop";
 
 /**
- * STEM catalogue, sold from /stem through the same cart as the shop.
+ * STEM catalogue, sold on stem.phinetech.co.ke (routes in src/app/stem)
+ * with the same cart code as the shop.
  *
  * Names and photographs come from the supplier's product list. Prices are
  * unset on purpose, so every item renders as "Request a quote"; set `price`

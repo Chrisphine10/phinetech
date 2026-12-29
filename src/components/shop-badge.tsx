@@ -10,7 +10,7 @@ import { useShop, cartCount } from "@/lib/store";
  * zero and the badge simply does not appear — no hydration mismatch, and no
  * flash of an empty basket for someone who has items saved.
  */
-export function ShopBadge() {
+export function ShopBadge({ base = "/shop" }: { base?: string }) {
   const shopState = useShop();
   const items = cartCount(shopState);
   const saved = shopState.wishlist.length;
@@ -18,7 +18,7 @@ export function ShopBadge() {
   return (
     <div className="flex items-center gap-0.5">
       <Link
-        href="/shop/wishlist"
+        href={`${base}/wishlist`}
         aria-label={
           saved > 0 ? `Wishlist, ${saved} saved` : "Wishlist, empty"
         }
@@ -40,7 +40,7 @@ export function ShopBadge() {
       </Link>
 
       <Link
-        href="/shop/cart"
+        href={`${base}/cart`}
         aria-label={
           items > 0
             ? `Cart, ${items} ${items === 1 ? "item" : "items"}`

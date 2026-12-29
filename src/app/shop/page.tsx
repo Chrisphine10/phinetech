@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stemUrl } from "@/lib/urls";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { Bento, Cell } from "@/components/bento";
@@ -94,7 +95,7 @@ export default function ShopPage() {
 
         <Bento>
           <Cell
-            href="/stem"
+            href={stemUrl}
             variant="paper"
             className="min-h-[180px] lg:col-span-12"
             hud={{ tl: <>Also from us</>, tr: <>View range →</> }}
