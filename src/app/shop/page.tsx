@@ -92,6 +92,23 @@ export default function ShopPage() {
           );
         })}
 
+        <Bento>
+          <Cell
+            href="/stem"
+            variant="paper"
+            className="min-h-[180px] lg:col-span-12"
+            hud={{ tl: <>Also from us</>, tr: <>View range →</> }}
+          >
+            <h2 className="mt-auto pt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+              STEM kits
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Smart farm and factory models, robots, sensors and parts for
+              schools and clubs.
+            </p>
+          </Cell>
+        </Bento>
+
         {/* how ordering works */}
         <Bento as="section">
           <Cell

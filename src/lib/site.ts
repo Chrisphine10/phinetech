@@ -1,3 +1,5 @@
+import { stemPhotos } from "@/lib/stem";
+
 /**
  * Single source of truth for site content.
  *
@@ -971,7 +973,15 @@ export const alliances: Alliance[] = [
  * (free to use, no attribution required). They are shown in greyscale by the
  * theme. The drone picture was supplied by PhineTech.
  */
-type Photo = { src: string; alt: string; position?: string };
+type Photo = {
+  src: string;
+  alt: string;
+  position?: string;
+  /** A picture of the item itself: shown whole and in colour. */
+  product?: boolean;
+  /** A low-resolution product picture, kept small so it stays sharp. */
+  small?: boolean;
+};
 
 const photo = (file: string, alt: string, position?: string): Photo => ({
   src: `/images/${file}`,
@@ -1044,6 +1054,7 @@ export const imagery = {
     "label-printer": photo("shop/label-printer.jpg", "A label printer beside shipping boxes"),
     "desktop-computer": photo("shop/desktop-computer.jpg", "A desktop computer set-up on a desk"),
     monitor: photo("shop/monitor.jpg", "A computer monitor on a desk"),
+    ...stemPhotos,
   } as Record<string, Photo | undefined>,
 
   /** Keyed by frontier slug. */
@@ -1163,6 +1174,7 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/products", label: "Products" },
+  { href: "/stem", label: "STEM" },
   { href: "/shop", label: "Shop" },
   { href: "/partners", label: "Partners" },
   { href: "/about", label: "About" },

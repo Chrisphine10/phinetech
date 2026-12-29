@@ -5,14 +5,15 @@ import { Bento, Cell, Blueprint } from "@/components/bento";
 import { ShopIcon } from "@/components/shop-icon";
 import { ShopActions } from "@/components/shop-actions";
 import { ProductShot } from "@/components/product-shot";
-import { shopItems, getShopItem, formatPrice } from "@/lib/shop";
+import { allItems, getShopItem, formatPrice } from "@/lib/shop";
+import { isStem } from "@/lib/stem";
 import { site, imagery } from "@/lib/site";
 
 // Next 15+ passes route params as a Promise — they must be awaited.
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return shopItems.map((i) => ({ slug: i.slug }));
+  return allItems.map((i) => ({ slug: i.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -33,7 +34,8 @@ export default async function ShopItemPage({ params }: Props) {
   const item = getShopItem(slug);
   if (!item) notFound();
 
-  const related = shopItems
+  const stem = isStem(item.slug);
+  const related = allItems
     .filter((i) => i.slug !== item.slug && i.category === item.category)
     .slice(0, 3);
 
@@ -62,7 +64,7 @@ export default async function ShopItemPage({ params }: Props) {
                 photo={imagery.shop[item.slug]!}
                 priority
                 className="shot--tall flex-1"
-                label={<>Illustrative image</>}
+                label={stem ? undefined : <>Illustrative image</>}
                 tag={item.kind === "service" ? "Service" : "Hardware"}
               />
             ) : (
@@ -190,9 +192,9 @@ export default async function ShopItemPage({ params }: Props) {
             </>
           )}
 
-          <Cell href="/shop" flush className="min-h-0 lg:col-span-12">
+          <Cell href={stem ? "/stem" : "/shop"} flush className="min-h-0 lg:col-span-12">
             <p className="hud px-6 py-4">
-              <b>← Back to shop</b>
+              <b>← Back to {stem ? "STEM kits" : "shop"}</b>
             </p>
           </Cell>
         </Bento>

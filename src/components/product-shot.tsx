@@ -11,7 +11,8 @@ import Image from "next/image";
  *
  * The pictures are stock photographs chosen to show the kind of thing each
  * product is. They are illustrative, not pictures of our own units, and the
- * detail pages say so.
+ * detail pages say so. The exception is a photo marked `product`, which is the
+ * item itself: it is shown whole, in colour, on white.
  */
 export function ProductShot({
   photo,
@@ -21,7 +22,7 @@ export function ProductShot({
   priority = false,
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
 }: {
-  photo: { src: string; alt: string; position?: string };
+  photo: { src: string; alt: string; position?: string; product?: boolean; small?: boolean };
   /** Mono caption, bottom left. */
   label?: React.ReactNode;
   /** Small chip, top right. */
@@ -31,7 +32,9 @@ export function ProductShot({
   sizes?: string;
 }) {
   return (
-    <div className={`shot ${className}`}>
+    <div
+      className={`shot ${photo.product ? "shot--product" : ""} ${photo.small ? "shot--small" : ""} ${className}`}
+    >
       <Image
         src={photo.src}
         alt={photo.alt}

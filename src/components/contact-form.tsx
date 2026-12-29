@@ -19,6 +19,7 @@ import { site, products } from "@/lib/site";
 const subjects = [
   "General enquiry",
   ...products.map((p) => p.name),
+  "STEM kits and training",
   "Development partnership",
   "Support request",
 ];

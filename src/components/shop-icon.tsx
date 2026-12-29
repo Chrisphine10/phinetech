@@ -153,7 +153,9 @@ export function ShopIcon({ slug, className = "" }: Props) {
     default:
       return (
         <svg viewBox="0 0 48 48" className={box} aria-hidden>
-          <rect x="11" y="11" width="26" height="26" rx="3" {...S} />
+          <rect x="14" y="14" width="20" height="20" rx="2.5" {...S} />
+          <rect x="20" y="20" width="8" height="8" rx="1" {...S} />
+          <path d="M19 14V8M24 14V8M29 14V8M19 40v-6M24 40v-6M29 40v-6M14 19H8M14 24H8M14 29H8M40 19h-6M40 24h-6M40 29h-6" {...S} />
         </svg>
       );
   }

@@ -510,6 +510,27 @@ body::before {
     pointer-events: none;
     background: linear-gradient(to top, rgb(0 0 0 / 0.6) 0%, transparent 42%);
   }
+  /* Photographs of the item itself: whole, in colour, on white. */
+  .shot--product {
+    background-color: #ffffff;
+  }
+  .shot--product .shot-img,
+  .cell:hover .shot--product .shot-img {
+    object-fit: contain;
+    padding: 14px;
+    filter: none;
+    transform: none;
+  }
+  .shot--small .shot-img,
+  .cell:hover .shot--small .shot-img {
+    padding: 24%;
+  }
+  .shot--product .shot-shade,
+  .shot--product .shot-scan,
+  .shot--product .shot-marks,
+  .shot--product .shot-label {
+    display: none;
+  }
   .shot-scan {
     position: absolute;
     inset: 0;

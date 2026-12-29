@@ -1,3 +1,5 @@
+import { stemItems } from "@/lib/stem";
+
 /**
  * Shop catalogue.
  *
@@ -319,8 +321,11 @@ export const shopItems: ShopItem[] = [
   },
 ];
 
+/** Everything that can go in the cart: the shop plus the STEM range on /stem. */
+export const allItems: ShopItem[] = [...shopItems, ...stemItems];
+
 export function getShopItem(slug: string): ShopItem | undefined {
-  return shopItems.find((i) => i.slug === slug);
+  return allItems.find((i) => i.slug === slug);
 }
 
 /** Formats a price, or the quote fallback when none is set. */
