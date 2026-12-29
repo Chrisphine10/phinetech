@@ -1002,7 +1002,7 @@ export const imagery = {
 
   /** Keyed by domain slug. A domain without a photo gets a blueprint panel. */
   domains: {
-    "community-finance": photo("market.jpg", "A trader at a market stall holding a phone"),
+    "community-finance": photo("market-trader.jpg", "A trader at a market stall holding a phone"),
     "utilities-energy": photo("power.jpg", "Transmission towers carrying power lines"),
     education: photo("classroom.jpg", "A teacher instructing a class"),
     "safety-response": photo("ambulance.jpg", "An ambulance driving with its lights on"),
@@ -1088,7 +1088,7 @@ export const imagery = {
     photo("rocket.jpg", "Rocket launch"),
     photo("lab.jpg", "Researcher at a microscope"),
     photo("traffic.jpg", "City highway at night"),
-    photo("market.jpg", "Market trader with a phone"),
+    photo("market-trader.jpg", "Market trader with a phone"),
     photo("earth.jpg", "Earth at night from orbit"),
     photo("marine.jpg", "Diver surveying the seabed"),
     photo("products/marine-drones.jpg", "Research submersible"),
