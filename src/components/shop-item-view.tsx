@@ -72,6 +72,12 @@ export function ShopItemView({ item }: { item: ShopItem }) {
             <p className="font-display mt-6 text-3xl font-bold tracking-tight">
               {formatPrice(item)}
             </p>
+            {stem && (
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                Guide price for one item. Delivery, tax and teacher training
+                are quoted separately.
+              </p>
+            )}
             {item.price === undefined && (
               <p className="mt-1.5 text-sm text-muted-foreground">
                 Pricing depends on specification, quantity and current supply.

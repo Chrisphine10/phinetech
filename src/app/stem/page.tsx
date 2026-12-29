@@ -6,7 +6,7 @@ import { Bento, Cell } from "@/components/bento";
 import { DomainIcon } from "@/components/domain-icon";
 import { ShopActions } from "@/components/shop-actions";
 import { ShopCard } from "@/components/shop-card";
-import { getShopItem } from "@/lib/shop";
+import { formatPrice, getShopItem } from "@/lib/shop";
 import { imagery } from "@/lib/site";
 import { mainUrl } from "@/lib/urls";
 import {
@@ -215,7 +215,7 @@ export default function StemPage() {
               </h2>
               <p className="mt-2 text-muted-foreground">
                 Sold singly, for spares and for learners&apos; own projects.
-                Each one is priced on request.
+                Prices are for one item.
               </p>
             </Cell>
 
@@ -251,6 +251,9 @@ export default function StemPage() {
                           <p className="mt-0.5 text-sm text-muted-foreground">
                             {p.summary}
                           </p>
+                          <p className="font-display mt-1 text-sm font-semibold">
+                            {formatPrice(p)}
+                          </p>
                         </div>
                         <div className="w-full pl-20 sm:w-auto sm:pl-0">
                           <ShopActions slug={p.slug} size="compact" />
@@ -272,8 +275,8 @@ export default function StemPage() {
               </h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">
                 Add what you need to the cart and send it to us. We confirm the
-                contents, stock, price and delivery in a written quote. Nothing
-                is charged on this site.
+                contents, stock, final price and delivery in a written quote.
+                Nothing is charged on this site.
               </p>
               <p className="mt-5">
                 <Link href="/cart" className={textLink}>

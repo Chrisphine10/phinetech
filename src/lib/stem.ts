@@ -4,9 +4,9 @@ import type { ShopItem } from "@/lib/shop";
  * STEM catalogue, sold on stem.phinetech.co.ke (routes in src/app/stem)
  * with the same cart code as the shop.
  *
- * Names and photographs come from the supplier's product list. Prices are
- * unset on purpose, so every item renders as "Request a quote"; set `price`
- * once a selling price is agreed. Contents that the list does not state are
+ * Names and photographs come from the supplier's product list. Prices
+ * match the printed STEM catalogue; change both together. Contents that the
+ * list does not state are
  * confirmed on quotation rather than guessed here.
  *
  * The supplier is not named on the public site.
@@ -17,6 +17,50 @@ export const STEM_ROBOTS = "Coding and robotics";
 
 const CONFIRM = "Confirmed in your written quote";
 
+/** Guide price in KES for one item, December 2026. */
+const prices: Record<string, number> = {
+  "smart-farm": 24500,
+  "smart-ranch": 24500,
+  "smart-home": 24500,
+  "smart-cabin": 24500,
+  "smart-transportation": 24500,
+  "smart-factory": 32000,
+  "arduino-starter-kit": 9800,
+  "spider-robot": 17200,
+  "robotic-arm": 12700,
+  "arduino-smart-car": 18400,
+  "microbit-smart-car": 12000,
+  "r3-main-board": 2500,
+  "r3-expansion-board": 1450,
+  "mpython-board": 6100,
+  "expansion-board": 1700,
+  "temperature-humidity-sensor": 650,
+  "light-sensor": 350,
+  "raindrop-sensor": 500,
+  "gas-sensor": 500,
+  "motion-sensor": 800,
+  "infrared-sensor": 500,
+  "colour-sensor": 1450,
+  "optocoupler-switch": 650,
+  "clock-module": 500,
+  "rgb-led-strip": 400,
+  "led-lighting-module": 600,
+  "led-module": 400,
+  "traffic-light-module": 400,
+  "digit-display": 500,
+  "display-screen": 1000,
+  "buzzer": 250,
+  "ai-module": 4800,
+  "water-pump": 600,
+  "fan-module": 800,
+  "atomization-module": 2300,
+  "tt-motor": 650,
+  "button-module": 250,
+  "matrix-keypad": 650,
+  "joystick-module": 800,
+  "infrared-remote": 400,
+};
+
 function kit(
   item: Pick<ShopItem, "slug" | "name" | "category" | "summary" | "description" | "highlights"> & {
     learn: string;
@@ -26,6 +70,7 @@ function kit(
   return {
     ...rest,
     kind: "hardware",
+    price: prices[item.slug],
     specs: [
       { label: "Learners practise", value: learn },
       { label: "Contents and quantity", value: CONFIRM },
@@ -225,6 +270,7 @@ function part(
     slug,
     name,
     kind: "hardware",
+    price: prices[slug],
     category,
     summary,
     description: `${summary} ${use}`,
