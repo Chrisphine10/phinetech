@@ -3,37 +3,39 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { Bento, Cell } from "@/components/bento";
-import { DomainIcon } from "@/components/domain-icon";
 import { ShopActions } from "@/components/shop-actions";
 import { ShopCard } from "@/components/shop-card";
 import { formatPrice, getShopItem } from "@/lib/shop";
 import { imagery } from "@/lib/site";
 import { mainUrl } from "@/lib/urls";
 import {
+  climateItems,
   colonyNeeds,
+  communityNeeds,
   partGroups,
   stemKits,
   stemParts,
   stemPhotos,
-  stemThemes,
+  wealthItems,
 } from "@/lib/stem";
 
 const description =
-  "Buy STEM kits from PhineTech: smart farm, smart home and smart factory models, robots, sensors and control boards for schools and clubs, with projects in space exploration, climate and wealth creation.";
+  "Buy STEM kits from PhineTech: smart farm, home, road and factory models, robots and sensors for schools and clubs, with projects in smart communities, farm weather and climate, and space.";
 
 export const metadata: Metadata = {
-  title: "STEM kits",
+  title: "STEM kits for smart communities",
   description,
   alternates: { canonical: "/" },
-  openGraph: { title: "STEM kits · PhineTech", description, url: "/" },
+  openGraph: { title: "STEM kits for smart communities · PhineTech", description, url: "/" },
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const sections = [
   { id: "kits", label: "Kits and robots" },
-  { id: "space", label: "Space and colonies" },
-  { id: "climate", label: "Climate and wealth" },
+  { id: "communities", label: "Smart communities" },
+  { id: "climate", label: "Weather and climate" },
+  { id: "space", label: "Space" },
   { id: "water-drones", label: "Water drones" },
   { id: "parts", label: "Sensors and parts" },
 ];
@@ -46,9 +48,9 @@ export default function StemPage() {
     <>
       <PageHeader
         eyebrow="STEM"
-        title="STEM kits for Africa's next explorers"
-        lead="Kits, robots and sensors for schools, clubs and training centres. Learners build real systems, then use them to explore farming, industry and life beyond Earth."
-        photo={imagery.rocket}
+        title="STEM kits for building smart communities"
+        lead="Kits, robots and sensors for schools, clubs and training centres. Learners build the systems a smart community runs on, from farms and homes to roads and workshops."
+        photo={imagery.skyline}
       >
         <nav aria-label="On this page" className="flex flex-wrap gap-2">
           {sections.map((s) => (
@@ -113,89 +115,102 @@ export default function StemPage() {
           </Bento>
         </section>
 
-        {/* =============================== space =============================== */}
-        <section id="space" aria-labelledby="space-title" className="scroll-mt-24">
+        {/* ========================= smart communities ========================= */}
+        <section
+          id="communities"
+          aria-labelledby="communities-title"
+          className="scroll-mt-24"
+        >
           <Bento>
             <Cell
-              photo={imagery.earth}
+              photo={imagery.domains["community-finance"]}
               className="min-h-[420px] lg:col-span-5"
-              hud={{ tl: <>Study theme</> }}
+              hud={{ tl: <>Our aim</>, tr: <span className="signal" /> }}
             >
-              <span className="mt-5 size-9 text-foreground">
-                <DomainIcon slug="space" />
-              </span>
               <div className="mt-auto pt-6">
                 <h2
-                  id="space-title"
+                  id="communities-title"
                   className="text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-4xl"
                 >
-                  Space exploration and building a colony
+                  Learners who can build smart communities
                 </h2>
                 <p className="mt-4 leading-relaxed text-pretty">
-                  Imagine your class is sent to start a settlement on the Moon
-                  or Mars. What would people need first? Each group takes one
-                  need, builds a model and explains how it keeps the colony
-                  alive.
+                  A smart community uses technology to grow food, save water,
+                  keep people safe and create work. Each group takes one part
+                  of its own community, builds a model and shows how it could
+                  work better.
                 </p>
               </div>
             </Cell>
+            <NeedsCell title="Parts of a smart community" needs={communityNeeds} />
+          </Bento>
+        </section>
 
+        {/* ================= satellites, weather and wealth ================= */}
+        <section id="climate" aria-labelledby="climate-title" className="scroll-mt-24">
+          <Bento>
             <Cell
-              className="min-h-[420px] lg:col-span-7"
-              hud={{ tl: <>What a colony needs</>, tr: <>Try it with</> }}
+              photo={imagery.earth}
+              className="min-h-[380px] lg:col-span-7"
+              hud={{ tl: <>Weather and climate</>, tr: <span className="signal" /> }}
             >
-              <ul className="mt-5 divide-y divide-[var(--border)]">
-                {colonyNeeds.map((n) => (
-                  <li
-                    key={n.need}
-                    className="flex items-center justify-between gap-6 py-3.5"
-                  >
-                    <div>
-                      <h3 className="font-semibold tracking-tight">{n.need}</h3>
-                      <p className="mt-0.5 text-sm text-muted-foreground">
-                        {n.question}
-                      </p>
-                    </div>
-                    <Link
-                      href={`/${n.slug}`}
-                      className={`${textLink} max-w-[45%] text-right text-sm`}
-                    >
-                      {getShopItem(n.slug)?.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-auto pt-6">
+                <h2
+                  id="climate-title"
+                  className="max-w-xl text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-4xl"
+                >
+                  Satellites help farmers read the weather
+                </h2>
+                <p className="mt-4 max-w-xl leading-relaxed text-pretty">
+                  Satellites watch clouds, rain and land from space. Farmers
+                  use that information to decide when to plant, water and
+                  harvest. Learners measure heat, humidity, light and rain on
+                  the ground, then compare their readings with a satellite
+                  forecast.
+                </p>
+                <ItemLinks slugs={climateItems} />
+              </div>
+            </Cell>
+            <Cell
+              variant="muted"
+              className="min-h-[380px] lg:col-span-5"
+              hud={{ tl: <>Study theme</> }}
+            >
+              <div className="mt-auto pt-8">
+                <h2 className="text-3xl font-bold tracking-tight">Wealth creation</h2>
+                <p className="mt-3 leading-relaxed text-pretty text-muted-foreground">
+                  Turn a skill into useful work. Learners look at what a farm,
+                  workshop or small factory costs, what it produces and who
+                  would buy it.
+                </p>
+                <ItemLinks slugs={wealthItems} />
+              </div>
             </Cell>
           </Bento>
         </section>
 
-        {/* ========================= climate and wealth ======================== */}
-        <section id="climate" aria-label="Climate and wealth" className="scroll-mt-24">
+        {/* =============================== space =============================== */}
+        <section id="space" aria-labelledby="space-title" className="scroll-mt-24">
           <Bento>
-            {stemThemes.map((t) => (
-              <Cell
-                key={t.slug}
-                variant={t.slug === "climate" ? "grid" : "muted"}
-                className="min-h-[260px] lg:col-span-6"
-                hud={{ tl: <>Study theme</> }}
-              >
-                <div className="mt-auto pt-8">
-                  <h2 className="text-3xl font-bold tracking-tight">{t.title}</h2>
-                  <p className="mt-3 max-w-xl leading-relaxed text-pretty text-muted-foreground">
-                    {t.body}
-                  </p>
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                    {t.items.map((slug) => (
-                      <li key={slug}>
-                        <Link href={`/${slug}`} className={textLink}>
-                          {getShopItem(slug)?.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Cell>
-            ))}
+            <Cell
+              photo={imagery.rocket}
+              className="min-h-[300px] lg:col-span-5"
+              hud={{ tl: <>Going further</> }}
+            >
+              <div className="mt-auto pt-6">
+                <h2
+                  id="space-title"
+                  className="text-3xl leading-[1.05] font-bold tracking-tight text-balance"
+                >
+                  Space exploration and building a colony
+                </h2>
+                <p className="mt-4 leading-relaxed text-pretty">
+                  The skills that build a smart community on Earth also apply
+                  on the Moon or Mars. What would the first people there need?
+                </p>
+              </div>
+            </Cell>
+            <NeedsCell title="What a colony needs" needs={colonyNeeds} />
           </Bento>
         </section>
 
@@ -251,7 +266,7 @@ export default function StemPage() {
                           <p className="mt-0.5 text-sm text-muted-foreground">
                             {p.summary}
                           </p>
-                          <p className="font-display mt-1 text-sm font-semibold">
+                          <p className="font-display mt-1 text-sm font-semibold text-tertiary">
                             {formatPrice(p)}
                           </p>
                         </div>
@@ -305,5 +320,45 @@ export default function StemPage() {
         </Bento>
       </div>
     </>
+  );
+}
+
+function NeedsCell({ title, needs }: { title: string; needs: typeof colonyNeeds }) {
+  return (
+    <Cell
+      className="min-h-0 lg:col-span-7"
+      hud={{ tl: <>{title}</>, tr: <>Try it with</> }}
+    >
+      <ul className="mt-5 divide-y divide-[var(--border)]">
+        {needs.map((n) => (
+          <li key={n.need} className="flex items-center justify-between gap-6 py-3.5">
+            <div>
+              <h3 className="font-semibold tracking-tight text-tertiary">{n.need}</h3>
+              <p className="mt-0.5 text-sm text-muted-foreground">{n.question}</p>
+            </div>
+            <Link
+              href={`/${n.slug}`}
+              className={`${textLink} max-w-[45%] text-right text-sm`}
+            >
+              {getShopItem(n.slug)?.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Cell>
+  );
+}
+
+function ItemLinks({ slugs }: { slugs: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {slugs.map((slug) => (
+        <li key={slug}>
+          <Link href={`/${slug}`} className={`${textLink} decoration-tertiary`}>
+            {getShopItem(slug)?.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

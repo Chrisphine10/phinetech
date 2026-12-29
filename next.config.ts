@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     return [
       // STEM host: tidy addresses, and send main-site pages back to the main site.
       { source: "/stem", has: stemHost, destination: "/", permanent: true },
-      { source: "/stem/:slug", has: stemHost, destination: "/:slug", permanent: true },
+      { source: "/stem/:slug([a-z0-9-]+)", has: stemHost, destination: "/:slug", permanent: true },
       {
         source: "/:page(about|contact|partners|products|projects|services|shop)/:rest*",
         has: stemHost,

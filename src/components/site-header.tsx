@@ -12,9 +12,9 @@ import { mainUrl } from "@/lib/urls";
 
 const stemNav = [
   { href: "/#kits", label: "Kits and robots" },
+  { href: "/#communities", label: "Smart communities" },
+  { href: "/#climate", label: "Weather and climate" },
   { href: "/#space", label: "Space" },
-  { href: "/#climate", label: "Climate and wealth" },
-  { href: "/#water-drones", label: "Water drones" },
   { href: "/#parts", label: "Sensors and parts" },
   { href: mainUrl, label: "Main site" },
 ];
@@ -37,8 +37,8 @@ export function SiteHeader() {
           className="flex shrink-0 items-center gap-2.5 rounded-[3px] text-foreground"
           onClick={() => setOpen(false)}
         >
-          <BrandMark height={30} />
-          {onStem && <span className="hud-chip">STEM</span>}
+          <BrandMark height={30} stem={onStem} />
+          {onStem && <span className="hud-chip border-tertiary! text-tertiary!">STEM</span>}
         </Link>
 
         {/* desktop nav */}

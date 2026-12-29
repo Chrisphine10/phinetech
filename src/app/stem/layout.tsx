@@ -5,5 +5,10 @@ import { stemUrl } from "@/lib/urls";
 export const metadata: Metadata = { metadataBase: new URL(stemUrl) };
 
 export default function StemLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // data-stem switches the third colour to green; see theme.css.
+  return (
+    <div data-stem="" className="contents">
+      {children}
+    </div>
+  );
 }

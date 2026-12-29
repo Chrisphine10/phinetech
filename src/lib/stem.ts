@@ -334,32 +334,31 @@ export const stemPhotos = Object.fromEntries(
 
 /* ------------------------------ study themes ------------------------------ */
 
-/** What a settlement needs, and the item that lets learners model it. */
-export const colonyNeeds: { need: string; question: string; slug: string }[] = [
-  { need: "Shelter", question: "How do we keep people safe inside?", slug: "smart-cabin" },
-  { need: "Air", question: "How do we know the air has changed?", slug: "gas-sensor" },
-  { need: "Water", question: "How do we move it and use it again?", slug: "water-pump" },
-  { need: "Food", question: "How do we grow crops in a closed space?", slug: "smart-farm" },
-  { need: "Exploration", question: "What crosses rough ground best?", slug: "spider-robot" },
-  { need: "Making things", question: "What can we produce on site?", slug: "smart-factory" },
+type Need = { need: string; question: string; slug: string };
+
+/** The parts of a smart community, and the item that lets learners model each. */
+export const communityNeeds: Need[] = [
+  { need: "Farms", question: "How does a farm know when to water?", slug: "smart-farm" },
+  { need: "Livestock", question: "How do we notice when animals need care?", slug: "smart-ranch" },
+  { need: "Homes", question: "How can a home be safer and waste less?", slug: "smart-home" },
+  { need: "Roads", question: "How do signals keep people safe?", slug: "smart-transportation" },
+  { need: "Work", question: "What can we make and sell locally?", slug: "smart-factory" },
+  { need: "Clean air", question: "How do we know the air has changed?", slug: "gas-sensor" },
 ];
 
-export const stemThemes: {
-  slug: string;
-  title: string;
-  body: string;
-  items: string[];
-}[] = [
-  {
-    slug: "climate",
-    title: "Climate",
-    body: "Measure heat, humidity, light and rain, then use the readings to decide when to water, cool or protect a crop.",
-    items: ["smart-farm", "temperature-humidity-sensor", "raindrop-sensor"],
-  },
-  {
-    slug: "wealth",
-    title: "Wealth creation",
-    body: "Turn a skill into useful work. Learners look at what a farm, workshop or small factory costs, what it produces and who would buy it.",
-    items: ["smart-factory", "smart-ranch", "robotic-arm"],
-  },
+/** Ground readings that sit beside a satellite picture of the same place. */
+export const climateItems = [
+  "smart-farm",
+  "temperature-humidity-sensor",
+  "raindrop-sensor",
+  "light-sensor",
+];
+
+export const wealthItems = ["smart-factory", "smart-ranch", "robotic-arm"];
+
+/** What a settlement beyond Earth needs. */
+export const colonyNeeds: Need[] = [
+  { need: "Shelter", question: "How do we keep people safe inside?", slug: "smart-cabin" },
+  { need: "Water", question: "How do we move it and use it again?", slug: "water-pump" },
+  { need: "Exploration", question: "What crosses rough ground best?", slug: "spider-robot" },
 ];

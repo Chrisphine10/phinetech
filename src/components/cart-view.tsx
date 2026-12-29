@@ -99,7 +99,7 @@ export function CartView({
         <ul className="divide-y divide-[var(--border)] border-y border-line">
           {lines.map(({ line, item }) => (
             <li key={item.slug} className="flex gap-4 py-5">
-              <span className="size-11 shrink-0 text-accent">
+              <span className="size-11 shrink-0 text-tertiary">
                 <ShopIcon slug={item.slug} />
               </span>
 

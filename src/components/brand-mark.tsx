@@ -18,16 +18,19 @@ export function BrandMark({
   variant = "wordmark",
   height = 32,
   className = "",
+  stem = false,
 }: {
   variant?: "wordmark" | "mark";
   height?: number;
   className?: string;
+  /** The STEM shop's wordmark, with a green dot instead of the red one. */
+  stem?: boolean;
 }) {
   const isWordmark = variant === "wordmark";
 
   // Intrinsic sizes after cropping to content.
   const src = isWordmark
-    ? "/logos/phinetech-wordmark.png"
+    ? `/logos/phinetech-${stem ? "stem-" : ""}wordmark.png`
     : "/logos/phinetech-mark.png";
   const intrinsic = isWordmark ? { w: 1660, h: 547 } : { w: 733, h: 944 };
   const width = Math.round((intrinsic.w / intrinsic.h) * height);

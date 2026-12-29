@@ -106,7 +106,7 @@ export function ShopItemView({ item }: { item: ShopItem }) {
             <ul className="mt-6 space-y-2.5">
               {item.highlights.map((h) => (
                 <li key={h} className="flex gap-2.5 text-sm text-muted-foreground">
-                  <span aria-hidden className="text-accent">
+                  <span aria-hidden className="text-tertiary">
                     —
                   </span>
                   <span>{h}</span>

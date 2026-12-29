@@ -1,5 +1,4 @@
-import { SiteLink } from "@/components/site-link";
-import { BrandMark } from "@/components/brand-mark";
+import { SiteBrand, SiteLink } from "@/components/site-link";
 import { Bento, Cell, Barcode, Route } from "@/components/bento";
 import { LocalTime } from "@/components/mission-clock";
 import { site, products, nav } from "@/lib/site";
@@ -24,7 +23,7 @@ export function SiteFooter() {
           }}
         >
           <div className="mt-6">
-            <BrandMark height={38} />
+            <SiteBrand height={38} />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {site.description}
             </p>

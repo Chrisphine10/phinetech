@@ -40,7 +40,7 @@ export function ShopCard({
 
       <div className="cell-body">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 size-8 shrink-0 text-accent">
+          <span className="mt-0.5 size-8 shrink-0 text-tertiary">
             <ShopIcon slug={item.slug} />
           </span>
           <h3 className="text-lg leading-snug font-semibold tracking-tight">

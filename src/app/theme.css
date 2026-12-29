@@ -298,12 +298,12 @@ body::before {
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--tertiary);
     animation: signal 2.2s ease-out infinite;
   }
   @keyframes signal {
     0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--tertiary) 70%, transparent);
     }
     100% {
       box-shadow: 0 0 0 9px transparent;
@@ -631,4 +631,22 @@ body::before {
       border-right: 1px solid var(--border);
     }
   }
+}
+
+/* Third brand colour. It follows the red accent on the main site and turns
+   green on the STEM pages, which src/app/stem/layout.tsx marks with data-stem. */
+:root,
+.cell--paper {
+  --tertiary: var(--accent);
+}
+:root:has([data-stem]) {
+  --tertiary: #4fbf7f;
+}
+:root[data-theme="light"]:has([data-stem]),
+:root:has([data-stem]) .cell--paper {
+  --tertiary: #166b3a;
+}
+/* Photo cells are dark in both themes. */
+:root:has([data-stem]) .cell--photo {
+  --tertiary: #4fbf7f;
 }
